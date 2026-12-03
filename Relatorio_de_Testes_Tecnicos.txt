@@ -1,0 +1,19 @@
+RELATÓRIO DE TESTES TÉCNICOS — PROTÓTIPO DE INSCRIÇÃO
+Ambiente: Chromium headless, execução automatizada com Playwright.
+Tipo de teste: validação técnica do arquivo HTML; não substitui teste com participantes.
+
+PASSOU
+T1 — Campos obrigatórios: formulário inválido quando os campos obrigatórios estão vazios.
+T2 — Dados fictícios válidos: formulário aceita nome e e-mail fictícios válidos e uma atividade selecionada.
+T3 — Confirmação: após envio válido, a mensagem “Inscrição recebida com sucesso!” fica visível.
+T4 — Próximo passo: confirmação apresenta próximo passo, prazo demonstrativo de até 2 dias úteis e canal demonstrativo de e-mail.
+T5 — Estrutura acessível: rótulo associado ao campo e região de status com aria-live foram encontrados.
+T6 — Teclado: sequência de foco verificada: nome → e-mail → atividade → botão.
+T7 — Celular: viewport de 390 px sem rolagem horizontal inicial.
+T8 — Ampliação: teste aproximado com zoom CSS de 200% em viewport de 390 px sem rolagem horizontal.
+
+LIMITES
+- O teste T8 é uma simulação de ampliação por CSS, não substitui a verificação manual com zoom real do navegador/sistema operacional.
+- Não foram realizados testes com três participantes humanos. P1, P2 e P3 permanecem pendentes; não inventar resultados.
+- O arquivo é uma demonstração local: não envia dados a servidor, não armazena inscrições e não está publicado em endereço público.
+- Prazo e canal de retorno são textos demonstrativos; devem ser confirmados e ajustados pela organização antes de qualquer uso real.

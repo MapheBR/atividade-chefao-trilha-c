@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrição — Demonstração</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0;padding:24px}
+main{max-width:760px;margin:28px auto;background:#fff;border:1px solid #dce3e8;border-radius:16px;padding:clamp(20px,4vw,40px);box-shadow:0 8px 28px #15253612}
+.kicker{color:#28705b;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:.35rem 0}
+.lead{color:#4c5b66;margin-bottom:24px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #8796a1;border-radius:8px;font:inherit;background:#fff;color:#17212b}
+input:focus,select:focus,button:focus,a:focus{outline:3px solid #f0b429;outline-offset:3px}
+.hint{font-size:.92rem;color:#52616b;margin:5px 0 0}
+.required{color:#9b2c2c}
+button{margin-top:22px;padding:13px 20px;border:0;border-radius:8px;background:#17634f;color:white;font:700 1rem Arial;cursor:pointer}
+button:hover{background:#104b3b}
+.status{display:none;margin-top:18px;padding:16px;border-left:5px solid #17634f;background:#eaf5f0;border-radius:6px}
+.status h2{font-size:1.15rem;margin:0 0 5px}
+.error{display:none;margin-top:14px;padding:12px;background:#fff0ef;border-left:5px solid #a52b2b;color:#711d1d}
+.demo{margin-top:26px;padding-top:18px;border-top:1px solid #dce3e8;color:#52616b;font-size:.9rem}
+@media(max-width:520px){body{padding:10px}main{margin:10px auto}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Demonstração acadêmica · dados fictícios</p>
+  <h1>Inscrição em atividade</h1>
+  <p class="lead">Preencha os campos abaixo para simular uma inscrição. Nenhum dado será enviado ou armazenado.</p>
+  <form id="form">
+    <label for="nome">Nome fictício <span class="required">(obrigatório)</span></label>
+    <input id="nome" name="nome" autocomplete="off" required aria-describedby="nome-ajuda">
+    <p class="hint" id="nome-ajuda">Use um nome inventado, por exemplo: Pessoa Exemplo.</p>
+
+    <label for="email">E-mail fictício <span class="required">(obrigatório)</span></label>
+    <input id="email" name="email" type="email" autocomplete="off" required aria-describedby="email-ajuda">
+    <p class="hint" id="email-ajuda">Use um endereço fictício, como exemplo@teste.invalid.</p>
+
+    <label for="atividade">Atividade desejada <span class="required">(obrigatório)</span></label>
+    <select id="atividade" name="atividade" required>
+      <option value="">Selecione uma atividade</option>
+      <option>Oficina de informática</option>
+      <option>Oficina de currículo</option>
+      <option>Introdução à programação</option>
+    </select>
+
+    <div id="erro" class="error" role="alert" aria-live="assertive"></div>
+    <button type="submit">Enviar inscrição de demonstração</button>
+  </form>
+
+  <section id="status" class="status" role="status" aria-live="polite" tabindex="-1">
+    <h2>Inscrição recebida com sucesso!</h2>
+    <p>Esta é uma confirmação simulada. Em um serviço real, a organização informaria o resultado pelo canal indicado no formulário.</p>
+    <p><strong>Próximo passo:</strong> aguarde a análise da solicitação.</p>
+    <p><strong>Prazo demonstrativo:</strong> até 2 dias úteis.</p>
+    <p><strong>Canal demonstrativo:</strong> e-mail informado na inscrição.</p>
+  </section>
+
+  <div class="demo">
+    <strong>Limites desta demonstração:</strong> formulário local, sem envio para servidor, sem cadastro real, sem autenticação e sem armazenamento de dados. Ao recarregar a página, a simulação é reiniciada.
+  </div>
+</main>
+<script>
+const form=document.getElementById('form');
+const statusBox=document.getElementById('status');
+const errorBox=document.getElementById('erro');
+form.addEventListener('submit',function(event){
+  event.preventDefault();
+  errorBox.style.display='none';
+  if(!form.checkValidity()){
+    errorBox.textContent='Confira os campos obrigatórios e corrija as informações indicadas antes de enviar.';
+    errorBox.style.display='block';
+    form.reportValidity();
+    return;
+  }
+  statusBox.style.display='block';
+  statusBox.focus();
+});
+</script>
+</body>
+</html>
